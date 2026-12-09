@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>MegaCall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="../../assets/icon.png" alt="">
+    <div>
+      <div class="title">MegaCall</div>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="btnHistory">কল হিস্ট্রি</button>
+    <button class="btn" id="btnUpdate" title="সব PC-কে এখনই নতুন ভার্সন চেক করতে বলবে">সবাইকে আপডেট</button>
+    <button class="btn primary" id="btnAdd">+ Employee যোগ করুন</button>
+    <button class="btn ghost" id="btnLogout">লগআউট</button>
+  </header>
+
+  <div class="banner" id="banner">
+    <span id="bannerText"></span>
+    <button class="btn small primary" id="bannerBtn"></button>
+  </div>
+
+  <main>
+    <div class="toolbar">
+      <input id="search" placeholder="নাম খুঁজুন…">
+      <button class="btn small" id="btnRemoved">সরানো employee</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- Employee যোগ -->
+  <div class="overlay" id="addOverlay">
+    <div class="modal">
+      <h2>নতুন Employee</h2>
+      <div class="muted">এখানে দেওয়া ইউজারনেম আর পাসওয়ার্ড দিয়ে employee-এর PC-তে একবার লগইন করবেন।</div>
+      <form id="addForm">
+        <label>নাম *</label>
+        <input id="aName" required>
+        <label>পদ / ডিপার্টমেন্ট</label>
+        <input id="aDept">
+        <label>ইউজারনেম * (ইংরেজি ছোট হাতের, যেমন rakib)</label>
+        <input id="aUser" required>
+        <label>পাসওয়ার্ড * (কমপক্ষে ৬ অক্ষর)</label>
+        <input id="aPass" required>
+        <div class="error" id="aErr"></div>
+        <div id="aDone"></div>
+        <div class="row">
+          <button type="button" class="btn" id="aCancel">বন্ধ করুন</button>
+          <button type="submit" class="btn primary" id="aSave">সেভ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- এডিট -->
+  <div class="overlay" id="editOverlay">
+    <div class="modal">
+      <h2>Employee এডিট</h2>
+      <form id="editForm">
+        <label>নাম</label>
+        <input id="eName" required>
+        <label>পদ / ডিপার্টমেন্ট</label>
+        <input id="eDept">
+        <div class="muted" id="eUser" style="margin-top:10px"></div>
+        <div class="error" id="eErr"></div>
+        <div class="row">
+          <button type="button" class="btn danger" id="eRemove">সরিয়ে দিন</button>
+          <span style="flex:1"></span>
+          <button type="button" class="btn" id="eCancel">বাতিল</button>
+          <button type="submit" class="btn primary">সেভ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- হিস্ট্রি -->
+  <div class="overlay" id="histOverlay">
+    <div class="modal wide">
+      <h2>কল হিস্ট্রি</h2>
+      <div class="muted">সর্বশেষ ৬০টি কল</div>
+      <table>
+        <thead><tr><th>সময়</th><th>কে ডেকেছে</th><th>কাকে</th><th>অবস্থা</th></tr></thead>
+        <tbody id="histBody"></tbody>
+      </table>
+      <div class="row"><button class="btn" id="hClose">বন্ধ করুন</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# v1.0.1 এর মতো ট্যাগ push করলে Windows আর Mac দুটোর অ্যাপ বিল্ড হয়ে
+# GitHub Releases-এ চলে যাবে। Employee-দের অ্যাপ সেখান থেকে নিজে আপডেট নেবে।
+name: Build and Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - name: Build and publish
+        run: npx electron-builder --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: false

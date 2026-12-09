@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "employees": {
+      ".read": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      ".write": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "presence": {
+      ".read": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "calls": {
+      ".read": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      ".write": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('employees').child($uid).child('active').val() === true",
+        "status": {
+          ".write": "auth != null && auth.uid === $uid && data.val() === 'ringing' && newData.val() === 'coming'",
+          ".validate": "newData.val() === 'ringing' || newData.val() === 'coming' || newData.val() === 'cancelled'"
+        },
+        "respondedAt": {
+          ".write": "auth != null && auth.uid === $uid && data.parent().child('status').val() === 'ringing'"
+        }
+      }
+    },
+    "history": {
+      ".read": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      ".write": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')",
+      ".indexOn": [
+        "ts"
+      ]
+    },
+    "control": {
+      ".read": "auth != null",
+      ".write": "auth != null && (auth.uid === 'oOYS29ryENhewQ2wtpLmXg8BBgl1' || auth.uid === 'oXJHZmkrXmcvV02NGPx6IICZykw2')"
+    }
+  }
+}

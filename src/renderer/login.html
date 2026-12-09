@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>MegaCall — লগইন</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login">
+  <div class="login-card">
+    <img src="../../assets/icon.png" alt="">
+    <h1>MegaCall</h1>
+    <div class="muted">অফিস কল সিস্টেম</div>
+    <form id="form">
+      <label for="u">ইউজারনেম বা ইমেইল</label>
+      <input id="u" autocomplete="username" required autofocus>
+      <label for="p">পাসওয়ার্ড</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+      <div id="err" class="error"></div>
+      <button id="btn" type="submit" class="btn primary">লগইন</button>
+    </form>
+    <div class="hint">একবার লগইন করলেই হবে। এরপর PC চালু হলে অ্যাপ নিজে চালু হবে।</div>
+  </div>
+  <script src="login.js"></script>
+</body>
+</html>
