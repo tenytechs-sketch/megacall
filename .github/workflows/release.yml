@@ -1,8 +1,7 @@
-# v1.0.1 এর মতো ট্যাগ push করলে Windows আর Mac দুটোর অ্যাপ বিল্ড হয়ে
-# GitHub Releases-এ চলে যাবে। Employee-দের অ্যাপ সেখান থেকে নিজে আপডেট নেবে।
 name: Build and Release
 
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 
@@ -12,6 +11,7 @@ permissions:
 jobs:
   build:
     strategy:
+      max-parallel: 1
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
